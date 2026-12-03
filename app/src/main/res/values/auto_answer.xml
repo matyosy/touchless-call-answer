@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string translatable="false" name="auto_answer_app_name">自動応答電話（試作）</string>
+    <string translatable="false" name="auto_answer_title">番号限定の自動応答</string>
+    <string translatable="false" name="auto_answer_description">登録した番号からの電話だけを自動で受け、スピーカーで通話します。Android 14以降の試作機能です。通常の着信と双方向の音声を確認してからお使いください。</string>
+    <string translatable="false" name="auto_answer_number">自動応答する相手の電話番号</string>
+    <string translatable="false" name="auto_answer_save">番号を保存（自動応答はOFFになります）</string>
+    <string translatable="false" name="auto_answer_invalid_number">国内番号は0から、国際番号は+から入力してください。内線や短縮番号は登録できません。</string>
+    <string translatable="false" name="auto_answer_enabled">自動応答を有効にする</string>
+    <string translatable="false" name="auto_answer_need_role">Android 14以降で、このアプリを既定の電話アプリにすると有効にできます。</string>
+    <string translatable="false" name="auto_answer_status_none">自動応答の実行記録はまだありません。</string>
+    <string translatable="false" name="auto_answer_status_answered">直近の結果：応答を要求しました。スピーカーの切替は未確認です。</string>
+    <string translatable="false" name="auto_answer_status_speaker">直近の結果：スピーカーへの切替が受理されました。双方の声が聞こえるか確認してください。</string>
+    <string translatable="false" name="auto_answer_status_failed">直近の結果：自動応答またはスピーカー切替に失敗しました。通常の通話画面で操作してください。</string>
+    <string translatable="false" name="auto_answer_default_apps">既定の電話アプリを確認・変更</string>
+    <string translatable="false" name="auto_answer_restore">元に戻すには、自動応答をOFFにし、端末の「デフォルトのアプリ」から元の電話アプリを選んでください。元のアプリで発信・着信と双方の音声を確認した後、この試作アプリを削除できます。登録番号とON/OFF設定はバックアップ対象外です。</string>
+    <string translatable="false" name="auto_answer_back">設定へ戻る</string>
+</resources>

@@ -40,11 +40,18 @@
     <application
         android:name="org.fossify.commons.FossifyApp"
         android:allowBackup="true"
+        android:fullBackupContent="@xml/auto_answer_backup"
+        android:dataExtractionRules="@xml/auto_answer_extraction"
         android:appCategory="productivity"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_launcher_name"
+        android:label="@string/auto_answer_app_name"
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/AppTheme">
+
+        <activity
+            android:name="org.fossify.phone.activities.AutoAnswerSettingsActivity"
+            android:exported="false"
+            android:label="@string/auto_answer_title" />
 
         <activity
             android:name=".activities.SplashActivity"

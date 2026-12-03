@@ -62,7 +62,7 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
+            applicationIdSuffix = ".autoanswer"
         }
         release {
             isMinifyEnabled = true
@@ -135,6 +135,7 @@ detekt {
 }
 
 dependencies {
+    testImplementation(libs.junit)
     implementation(libs.fossify.commons)
     implementation(libs.indicator.fast.scroll)
     implementation(libs.autofit.text.view)

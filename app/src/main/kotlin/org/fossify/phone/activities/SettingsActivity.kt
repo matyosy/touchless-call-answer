@@ -115,6 +115,9 @@ class SettingsActivity : SimpleActivity() {
         setupDisableProximitySensor()
         setupDisableSwipeToAnswer()
         setupAlwaysShowFullscreen()
+        binding.settingsAutoAnswer.setOnClickListener {
+            startActivity(Intent(this, AutoAnswerSettingsActivity::class.java))
+        }
         setupCallsExport()
         setupCallsImport()
         updateTextColors(binding.settingsHolder)
