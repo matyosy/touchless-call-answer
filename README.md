@@ -1,34 +1,44 @@
-# Fossify Phone
-<img alt="Logo" src="graphics/icon.webp" width="120" />
+# Touchless Call Answer
 
-<a href='https://play.google.com/store/apps/details?id=org.fossify.phone'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.phone/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.phone"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
+When a call comes in from the one number you’ve saved, the phone answers and turns on the speaker. The person receiving the call can hear the caller and speak back without touching the phone. Calls from other numbers ring as usual.
 
-Empower your calls, and safeguard your data. Fossify Phone redefines the mobile app experience with unmatched privacy and efficiency. Free from ads and intrusive permissions, it's designed for seamless and secure everyday communication.
+I built this personal prototype for someone who finds it difficult to answer a phone by touch. I defined the call behavior, adapted Fossify Phone with AI assistance, and tested it by placing real calls. *Touchless Call Answer* is the working name. On the device, the app appears as **自動応答電話（試作）**.
 
-📱 **YOUR PRIVACY, OUR PRIORITY:**  
-Welcome to the Fossify Phone App, where your digital privacy is paramount. Switch to a mobile experience that respects your data, ensuring your personal information remains secure and private.
+## What worked on the test phone
 
-🚀 **SEAMLESS PERFORMANCE:**  
-The Fossify Phone App offers a fluid and responsive mobile interface, enhancing your phone's performance while safeguarding your privacy. Experience a lag-free, smooth user experience, optimized for efficiency and speed.
+I used an arrows We A101FC running Android 14. For the audio checks, the caller and recipient each confirmed they could hear the other person.
 
-🌐 **OPEN-SOURCE ASSURANCE:**  
-With the Fossify Phone App, transparency is at your fingertips. Built on an open-source foundation, our app allows you to review our code on GitHub, fostering trust and a community committed to privacy.
+| Incoming call | What happened |
+| --- | --- |
+| Saved number, screen off | The phone answered without a tap. The speaker came on and we could hear each other. |
+| Different number | The phone rang. I answered manually and we could hear each other. |
+| Saved number after a restart, before I entered the unlock code | The phone kept ringing until I hung up from the calling phone. |
+| Same number after I unlocked the phone, reached Home and turned the screen off | The phone answered on speakerphone with two-way audio. I repeated this after another restart without opening the app, with the same result. |
 
-🖼️ **TAILOR-MADE CUSTOMIZATION:**  
-Customize your mobile experience with the Fossify Phone App. Adjust your app settings for a personalized interface, from thematic designs to functional preferences. Enjoy a user interface that's intuitive and uniquely yours.
+**After a restart on this device:** Unlock once, reach the home screen, then place a test call from the saved number. You can leave the screen off for the call. The tests establish a sequence that worked on this phone. They did not isolate which step made the difference.
 
-🔋 **EFFICIENT RESOURCE MANAGEMENT:**  
-The Fossify Phone App is designed for optimal resource usage, contributing to extended battery life. It's light on your phone's resources, ensuring your device runs efficiently with minimized battery drain.
+## Set up or switch back
 
-Download the Fossify Phone App now and step into a mobile world where privacy seamlessly blends with functionality. Your journey towards a safer, personalized mobile experience starts here.
+1. On Android 14 or later, select **自動応答電話（試作）** as the default phone app. This gives the prototype responsibility for ordinary calls too. On the A101FC, Android granted access to contacts, call history, phone functions, the microphone and notifications through this role.
+2. In the app, open **設定 → 番号限定の自動応答** (Settings → Auto-answer for one number). Enter one Japanese domestic number or a supported international number starting with `+`. Save it, then turn on **自動応答を有効にする** (Enable auto-answer). Auto-answer starts off and saving a number turns it off again. Some text on this Japanese-language screen was difficult to read against the light background on the test phone.
+3. Call from the saved number and check that both people can hear each other. Then call from a different number and check that the phone rings for a manual answer.
 
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
+To switch back, turn off auto-answer and select your previous phone app in Android’s default app settings. Make and receive a call, checking audio in both directions.
 
-<div align="center">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
-</div>
+## How it works
+
+The [number-matching code](app/src/main/kotlin/org/fossify/phone/helpers/AutoAnswerPolicy.kt) compares the full numbers in international format. It skips calls with withheld caller ID and calls received while another call is in progress. Once an automatically answered call is active, the [call controller](app/src/main/kotlin/org/fossify/phone/helpers/AutoAnswerController.kt) asks Android to route audio to the speaker. The saved number and the auto-answer setting stay on the device and are excluded from Android backup and device transfer.
+
+## Build and checks
+
+On Windows, configure Microsoft OpenJDK 21 and Android SDK Platform 36. From the source repository root, run the Gradle wrapper to build the debug app, run unit tests and check the code with Android Lint.
+
+```powershell
+.\gradlew.bat assembleFossDebug testFossDebugUnitTest lintFossDebug
+```
+
+All four number-matching unit tests passed in the recorded build. The device results above cover the debug build on one phone. Release signing and distribution are pending.
+
+## Origin and license
+
+This is an independent modification of [Fossify Phone 1.11.1](https://github.com/FossifyOrg/Phone/tree/7de52a31a4d3cfc53e6cbc298a17ffca4e69141e). The November–December 2026 changes add selective auto-answer and automatic speaker switching. The project retains the upstream [GNU General Public License v3](LICENSE). Dependencies carry their respective licenses.
