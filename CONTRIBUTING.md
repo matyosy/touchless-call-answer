@@ -1,8 +1,13 @@
-### Reporting
-Before you report something, read the reporting rules [here](https://github.com/FossifyOrg/General-Discussion#how-do-i-suggest-an-improvement-ask-a-question-or-report-an-issue) please.
+# Contributing
 
-### Contributing as a developer
-Some instructions about code style and everything that has to be done to increase the chance of your code getting accepted can be found at the [General Discussion](https://github.com/FossifyOrg/General-Discussion#contribution-rules-for-developers) section. 
+Touchless Call Answer is an independent prototype based on Fossify Phone. Thank you for helping improve it.
 
-### Contributing as a non developer
-In case you just want to for example improve a translation, you can find the way of doing it [here](https://github.com/FossifyOrg/General-Discussion#how-can-i-suggest-an-edit-to-a-file).
+## Report a problem or suggest an improvement
+
+Please use [this repository's issues](https://github.com/matyosy/touchless-call-answer/issues) for questions, bug reports, and suggestions about the prototype.
+
+For a bug report, include your device model, Android version, what you did, what you expected, and what happened. Please leave out phone numbers, contact details, and other personal information.
+
+## Suggest a change
+
+You can open an issue to discuss a proposed change or submit a pull request to this repository. Describe what you changed and how you tested it.
